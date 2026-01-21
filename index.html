@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحول الرقمي - مؤسسة أحمد شوال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        /* Watermark Background */
+        .bg-watermark {
+            background-image: url('https://ahmedshwal.com/wp-content/uploads/2024/06/logoahmed.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 50%;
+            opacity: 0.03;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes logo-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .loader-logo {
+            animation: logo-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+
+        /* Loading screen styles */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Card hover effects */
+        .service-card {
+            transform: translateY(0);
+            transition: all 0.7s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-16px);
+            box-shadow: 0 40px 80px -15px rgba(59, 130, 246, 0.2);
+        }
+
+        .service-card .shine-effect {
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%) skewX(-20deg);
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+            pointer-events: none;
+            transition: transform 1s;
+        }
+
+        .service-card:hover .shine-effect {
+            transform: translateX(100%) skewX(-20deg);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .service-card {
+                margin: 0 1rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div class="bg-watermark"></div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/20 rounded-full blur-[120px] animate-pulse"></div>
+        </div>
+
+        <div class="relative mb-12">
+            <div class="absolute inset-0 bg-blue-500 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+            <img 
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6EFlCUh0uveA_b7VpMfa3RVzQP5QmNW1iIMsiiefG0g&s" 
+                alt="Institution Logo" 
+                class="w-40 h-40 object-contain relative z-10 loader-logo"
+            />
+        </div>
+        
+        <div class="text-center space-y-6 z-10">
+            <h2 class="text-3xl font-black text-white tracking-[0.2em]">مؤسسة أحمد شوال</h2>
+            
+            <div class="w-64 h-1.5 bg-white/10 rounded-full mx-auto overflow-hidden relative">
+                <div 
+                    id="progressBar"
+                    class="absolute inset-y-0 right-0 bg-gradient-to-l from-blue-400 to-blue-600 transition-all duration-300 ease-out rounded-full"
+                    style="width: 0%"
+                ></div>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+                <span id="progressText" class="text-blue-400 font-bold text-xl tabular-nums">0%</span>
+                <span id="loadingMessage" class="text-slate-500 text-xs font-bold uppercase tracking-widest animate-pulse">
+                    جاري فحص الأمان...
+                </span>
+            </div>
+
+            <p class="text-slate-400 text-sm font-medium mt-8 opacity-0 animate-fade-in stagger-3">
+                مقدم من قبل <span class="text-blue-400 font-bold">kareem elfarde</span>
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 text-slate-600 text-2xl font-bold animate-pulse tracking-widest">
+            استغفر الله
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="min-h-screen selection:bg-blue-100 selection:text-blue-900 transition-opacity duration-1000" style="opacity: 0;">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 glass-effect px-4 py-5 sm:px-8 border-b border-white/20">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-5 group cursor-pointer">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-blue-500/20 blur-lg rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 overflow-hidden transform group-hover:scale-105 group-hover:rotate-3 transition-all duration-500 relative z-10">
+                            <img 
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6EFlCUh0uveA_b7VpMfa3RVzQP5QmNW1iIMsiiefG0g&s" 
+                                alt="Logo" 
+                                class="w-10 h-10 object-contain"
+                            />
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-xl sm:text-2xl font-black text-slate-950 leading-tight">
+                            مؤسسة أحمد شوال
+                        </h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 rounded-xl transition-all">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="pb-24">
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden pt-20 pb-16 px-4">
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm text-slate-800 px-5 py-2 rounded-full text-xs font-black mb-10 border border-slate-200/50 shadow-sm animate-fade-in">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
+                        <span class="uppercase tracking-widest">بوابة التحول الرقمي المعتمدة</span>
+                    </div>
+                    
+                    <h2 class="text-4xl sm:text-7xl font-black text-slate-900 mb-8 leading-[1.15] animate-fade-in stagger-1">
+                        نصنع المستقبل <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-500">برؤية رقمية ذكية</span>
+                    </h2>
+                    
+                    <p class="text-lg sm:text-xl text-slate-500 leading-relaxed max-w-2xl mx-auto font-medium animate-fade-in stagger-2">
+                        مرحباً بكم في المركز التقني لمؤسسة أحمد شوال. وجهتكم الموحدة لكافة الحلول الذكية 
+                        التي تهدف لتمكين المؤسسة من إدارة الميدان والمهام بكفاءة تقنية غير مسبوقة.
+                    </p>
+                </div>
+
+                <!-- Background Decorative Elements -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-6xl h-full -z-10 opacity-30 pointer-events-none overflow-hidden">
+                    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-100/50 rounded-full blur-[120px] animate-blob"></div>
+                    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-indigo-100/50 rounded-full blur-[120px] animate-blob animation-delay-2000"></div>
+                </div>
+            </section>
+
+            <!-- Services Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                    <!-- Service Cards -->
+                    <a href="https://karimbash15.github.io/Tnmya/" target="_blank" rel="noopener noreferrer"
+                       class="service-card group relative bg-white/80 backdrop-blur-md rounded-[2.5rem] p-10 shadow-sm hover:shadow-[0_40px_80px_-15px_rgba(59,130,246,0.2)] transition-all duration-700 border border-white/60 flex flex-col h-full transform overflow-hidden animate-fade-in">
+                        <div class="shine-effect"></div>
+                        
+                        <div class="bg-blue-600 w-16 h-16 rounded-[1.5rem] flex items-center justify-center text-white mb-10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ring-8 ring-white group-hover:ring-blue-50/50 z-10">
+                            <i data-lucide="trending-up" class="w-8 h-8"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-slate-900 mb-5 group-hover:text-blue-700 transition-colors duration-500 z-10">
+                            تنمية مشروع التحول الرقمي
+                        </h3>
+                        
+                        <p class="text-slate-500 text-[15px] leading-relaxed mb-12 flex-grow font-medium group-hover:text-slate-700 transition-colors duration-500 z-10">
+                            متابعة وتطوير استراتيجيات الرقمنة والنمو التقني للمؤسسة.
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto z-10">
+                            <div class="flex items-center text-blue-600 font-black text-xs uppercase tracking-widest bg-blue-50/50 px-6 py-3.5 rounded-2xl group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-xl group-hover:shadow-blue-200 transition-all duration-500 ease-out border border-blue-100/50">
+                                <span>دخول النظام</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 mr-3 transform group-hover:-translate-x-1 transition-transform duration-500"></i>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl group-hover:bg-blue-50 transition-colors duration-500 border border-slate-100">
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors duration-500"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://karimbash15.github.io/Tariq/" target="_blank" rel="noopener noreferrer"
+                       class="service-card group relative bg-white/80 backdrop-blur-md rounded-[2.5rem] p-10 shadow-sm hover:shadow-[0_40px_80px_-15px_rgba(59,130,246,0.2)] transition-all duration-700 border border-white/60 flex flex-col h-full transform overflow-hidden animate-fade-in"
+                       style="animation-delay: 0.35s;">
+                        <div class="shine-effect"></div>
+                        
+                        <div class="bg-emerald-600 w-16 h-16 rounded-[1.5rem] flex items-center justify-center text-white mb-10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ring-8 ring-white group-hover:ring-blue-50/50 z-10">
+                            <i data-lucide="map-pin" class="w-8 h-8"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-slate-900 mb-5 group-hover:text-blue-700 transition-colors duration-500 z-10">
+                            طريق تتبع السائقين والمأموريات
+                        </h3>
+                        
+                        <p class="text-slate-500 text-[15px] leading-relaxed mb-12 flex-grow font-medium group-hover:text-slate-700 transition-colors duration-500 z-10">
+                            نظام ذكي لمراقبة حركة المركبات وإدارة مأموريات السائقين اللحظية.
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto z-10">
+                            <div class="flex items-center text-blue-600 font-black text-xs uppercase tracking-widest bg-blue-50/50 px-6 py-3.5 rounded-2xl group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-xl group-hover:shadow-blue-200 transition-all duration-500 ease-out border border-blue-100/50">
+                                <span>دخول النظام</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 mr-3 transform group-hover:-translate-x-1 transition-transform duration-500"></i>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl group-hover:bg-blue-50 transition-colors duration-500 border border-slate-100">
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors duration-500"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://karimbash15.github.io/Wh-ah-sw/" target="_blank" rel="noopener noreferrer"
+                       class="service-card group relative bg-white/80 backdrop-blur-md rounded-[2.5rem] p-10 shadow-sm hover:shadow-[0_40px_80px_-15px_rgba(59,130,246,0.2)] transition-all duration-700 border border-white/60 flex flex-col h-full transform overflow-hidden animate-fade-in"
+                       style="animation-delay: 0.5s;">
+                        <div class="shine-effect"></div>
+                        
+                        <div class="bg-green-600 w-16 h-16 rounded-[1.5rem] flex items-center justify-center text-white mb-10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ring-8 ring-white group-hover:ring-blue-50/50 z-10">
+                            <i data-lucide="message-circle" class="w-8 h-8"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-slate-900 mb-5 group-hover:text-blue-700 transition-colors duration-500 z-10">
+                            واتس اب مؤمن وشئون إدارة المهام
+                        </h3>
+                        
+                        <p class="text-slate-500 text-[15px] leading-relaxed mb-12 flex-grow font-medium group-hover:text-slate-700 transition-colors duration-500 z-10">
+                            بوابة التواصل الآمن وإسناد المهام الإدارية والمتابعة الفعالة.
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto z-10">
+                            <div class="flex items-center text-blue-600 font-black text-xs uppercase tracking-widest bg-blue-50/50 px-6 py-3.5 rounded-2xl group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-xl group-hover:shadow-blue-200 transition-all duration-500 ease-out border border-blue-100/50">
+                                <span>دخول النظام</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 mr-3 transform group-hover:-translate-x-1 transition-transform duration-500"></i>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl group-hover:bg-blue-50 transition-colors duration-500 border border-slate-100">
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors duration-500"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://karimbash15.github.io/It/" target="_blank" rel="noopener noreferrer"
+                       class="service-card group relative bg-white/80 backdrop-blur-md rounded-[2.5rem] p-10 shadow-sm hover:shadow-[0_40px_80px_-15px_rgba(59,130,246,0.2)] transition-all duration-700 border border-white/60 flex flex-col h-full transform overflow-hidden animate-fade-in"
+                       style="animation-delay: 0.65s;">
+                        <div class="shine-effect"></div>
+                        
+                        <div class="bg-indigo-600 w-16 h-16 rounded-[1.5rem] flex items-center justify-center text-white mb-10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ring-8 ring-white group-hover:ring-blue-50/50 z-10">
+                            <i data-lucide="cpu" class="w-8 h-8"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-slate-900 mb-5 group-hover:text-blue-700 transition-colors duration-500 z-10">
+                            اقتراحات منظومة الـ IT
+                        </h3>
+                        
+                        <p class="text-slate-500 text-[15px] leading-relaxed mb-12 flex-grow font-medium group-hover:text-slate-700 transition-colors duration-500 z-10">
+                            مركز الابتكار لاستقبال المقترحات التقنية وتحسين البنية التحتية.
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto z-10">
+                            <div class="flex items-center text-blue-600 font-black text-xs uppercase tracking-widest bg-blue-50/50 px-6 py-3.5 rounded-2xl group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-xl group-hover:shadow-blue-200 transition-all duration-500 ease-out border border-blue-100/50">
+                                <span>دخول النظام</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 mr-3 transform group-hover:-translate-x-1 transition-transform duration-500"></i>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl group-hover:bg-blue-50 transition-colors duration-500 border border-slate-100">
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors duration-500"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://karimbash15.github.io/Ahsw/" target="_blank" rel="noopener noreferrer"
+                       class="service-card group relative bg-white/80 backdrop-blur-md rounded-[2.5rem] p-10 shadow-sm hover:shadow-[0_40px_80px_-15px_rgba(59,130,246,0.2)] transition-all duration-700 border border-white/60 flex flex-col h-full transform overflow-hidden animate-fade-in"
+                       style="animation-delay: 0.8s;">
+                        <div class="shine-effect"></div>
+                        
+                        <div class="bg-amber-600 w-16 h-16 rounded-[1.5rem] flex items-center justify-center text-white mb-10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ring-8 ring-white group-hover:ring-blue-50/50 z-10">
+                            <i data-lucide="layout" class="w-8 h-8"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-slate-900 mb-5 group-hover:text-blue-700 transition-colors duration-500 z-10">
+                            موقع مقترح
+                        </h3>
+                        
+                        <p class="text-slate-500 text-[15px] leading-relaxed mb-12 flex-grow font-medium group-hover:text-slate-700 transition-colors duration-500 z-10">
+                            عرض نماذج ومقترحات المواقع الجديدة للمؤسسة.
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto z-10">
+                            <div class="flex items-center text-blue-600 font-black text-xs uppercase tracking-widest bg-blue-50/50 px-6 py-3.5 rounded-2xl group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-xl group-hover:shadow-blue-200 transition-all duration-500 ease-out border border-blue-100/50">
+                                <span>دخول النظام</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 mr-3 transform group-hover:-translate-x-1 transition-transform duration-500"></i>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl group-hover:bg-blue-50 transition-colors duration-500 border border-slate-100">
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors duration-500"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Vision Section -->
+                <section class="mt-40 relative">
+                    <div class="bg-slate-950 rounded-[4rem] p-10 sm:p-24 text-white overflow-hidden relative shadow-3xl shadow-blue-900/20">
+                        <div class="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none">
+                            <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-blue-600 rounded-full blur-[150px]"></div>
+                            <div class="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-indigo-600 rounded-full blur-[150px]"></div>
+                        </div>
+
+                        <div class="relative z-10 max-w-5xl mx-auto">
+                            <div class="flex flex-col md:flex-row items-end justify-between gap-10 mb-20 border-b border-white/10 pb-12">
+                                <div class="max-w-2xl">
+                                    <h3 class="text-4xl sm:text-6xl font-black mb-8 leading-tight">رؤية تقنية <br/><span class="text-blue-500">لعمل مؤسسي مستدام</span></h3>
+                                    <p class="text-slate-400 text-lg sm:text-xl leading-relaxed">
+                                        نحن في مؤسسة أحمد شوال نؤمن أن التحول الرقمي ليس مجرد أدوات، بل هو ثقافة عمل تهدف للوصول إلى أقصى درجات الانضباط الميداني والشفافية الإدارية.
+                                    </p>
+                                </div>
+                                <div class="hidden lg:block">
+                                    <div class="w-32 h-32 bg-white/5 rounded-3xl border border-white/10 flex items-center justify-center backdrop-blur-xl">
+                                        <i data-lucide="shield" class="w-16 h-16 text-blue-500 animate-pulse"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                                <div class="flex gap-8 p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] transition-all group duration-500">
+                                    <div class="w-16 h-16 rounded-2xl bg-blue-600/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 flex-shrink-0 shadow-lg">
+                                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-black mb-3 text-white">الذكاء الإجرائي</h4>
+                                        <p class="text-slate-500 text-md leading-relaxed font-medium">أتمتة العمليات اليدوية لضمان سرعة التنفيذ وتقليل الأخطاء البشرية.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-8 p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] transition-all group duration-500">
+                                    <div class="w-16 h-16 rounded-2xl bg-blue-600/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 flex-shrink-0 shadow-lg">
+                                        <i data-lucide="target" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-black mb-3 text-white">الدقة الميدانية</h4>
+                                        <p class="text-slate-500 text-md leading-relaxed font-medium">تتبع لحظي دقيق لكافة المهام والمأموريات لضمان أعلى معايير الجودة.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-8 p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] transition-all group duration-500">
+                                    <div class="w-16 h-16 rounded-2xl bg-blue-600/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 flex-shrink-0 shadow-lg">
+                                        <i data-lucide="zap" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-black mb-3 text-white">الكفاءة التشغيلية</h4>
+                                        <p class="text-slate-500 text-md leading-relaxed font-medium">توفير الوقت والجهد من خلال أنظمة مركزية سهلة الوصول والاستخدام.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-8 p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] transition-all group duration-500">
+                                    <div class="w-16 h-16 rounded-2xl bg-blue-600/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 flex-shrink-0 shadow-lg">
+                                        <i data-lucide="lock" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-2xl font-black mb-3 text-white">الأمان المعلوماتي</h4>
+                                        <p class="text-slate-500 text-md leading-relaxed font-medium">تشفير وحماية لكافة البيانات والاتصالات داخل منظومة المؤسسة.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 pt-24 pb-12 px-4 text-center">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col items-center gap-8">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-blue-500/20 blur-2xl rounded-full"></div>
+                        <div class="bg-white p-4 rounded-[2rem] border border-slate-100 shadow-xl relative z-10">
+                            <img 
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6EFlCUh0uveA_b7VpMfa3RVzQP5QmNW1iIMsiiefG0g&s" 
+                                alt="Footer Logo" 
+                                class="w-16 h-16 object-contain"
+                            />
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <h4 class="text-2xl font-black text-slate-900">مؤسسة أحمد شوال</h4>
+                    </div>
+                    
+                    <p class="text-slate-400 text-sm font-bold max-w-md mx-auto leading-relaxed">
+                        جميع الحقوق محفوظة © <span id="currentYear"></span> <br />
+                        تم التطوير وفق أعلى معايير الجودة لدعم البنية التحتية الرقمية.
+                    </p>
+
+                    <div class="h-px w-40 bg-gradient-to-r from-transparent via-slate-200 to-transparent mt-8"></div>
+
+                    <div class="flex items-center gap-3 text-sm text-slate-400 font-bold group">
+                        <span>بإشراف فني من قبل</span>
+                        <div class="flex items-center gap-1.5 bg-slate-50 px-4 py-2 rounded-full border border-slate-100 group-hover:border-blue-200 transition-colors">
+                            <i data-lucide="heart" class="w-4 h-4 text-red-500 fill-current animate-pulse"></i>
+                            <span class="text-slate-900 group-hover:text-blue-600 transition-colors">kareem elfarde</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Loading Screen Logic
+        let progress = 0;
+        const loadingScreen = document.getElementById('loadingScreen');
+        const mainContent = document.getElementById('mainContent');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const loadingMessage = document.getElementById('loadingMessage');
+
+        const progressInterval = setInterval(() => {
+            progress += 1;
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = progress + '%';
+            
+            // Update loading message based on progress
+            if (progress < 30) {
+                loadingMessage.textContent = 'جاري فحص الأمان...';
+            } else if (progress < 70) {
+                loadingMessage.textContent = 'تجهيز البروتوكولات الرقمية...';
+            } else {
+                loadingMessage.textContent = 'تحميل الواجهة الموحدة...';
+            }
+            
+            if (progress >= 100) {
+                clearInterval(progressInterval);
+                
+                // Hide loading screen and show main content
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                    mainContent.style.opacity = '1';
+                    
+                    // Trigger animations for fade-in elements
+                    const fadeInElements = document.querySelectorAll('.animate-fade-in');
+                    fadeInElements.forEach((element, index) => {
+                        setTimeout(() => {
+                            element.style.opacity = '1';
+                        }, index * 150);
+                    });
+                }, 500);
+            }
+        }, 45); // Adjust speed to match ~5 seconds
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animate-fade-in');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Add click effect for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-16px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Preload images for better performance
+        const imagesToPreload = [
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6EFlCUh0uveA_b7VpMfa3RVzQP5QmNW1iIMsiiefG0g&s',
+            'https://ahmedshwal.com/wp-content/uploads/2024/06/logoahmed.png'
+        ];
+
+        imagesToPreload.forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Enhanced mobile experience
+        if (window.innerWidth <= 768) {
+            // Adjust animations for mobile
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.style.animationDuration = '0.5s';
+            });
+            
+            // Optimize scroll performance on mobile
+            let ticking = false;
+            function updateScroll() {
+                // Add mobile-specific scroll optimizations here
+                ticking = false;
+            }
+            
+            document.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(updateScroll);
+                    ticking = true;
+                }
+            });
+        }
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !loadingScreen.classList.contains('hidden')) {
+                // Allow skip loading screen with Escape key
+                clearInterval(progressInterval);
+                loadingScreen.classList.add('hidden');
+                mainContent.style.opacity = '1';
+            }
+        });
+
+        // Add focus management for accessibility
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('focus', () => {
+                card.style.outline = '3px solid #3b82f6';
+                card.style.outlineOffset = '4px';
+            });
+            
+            card.addEventListener('blur', () => {
+                card.style.outline = 'none';
+            });
+        });
+
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            // Log performance metrics
+            const loadTime = performance.now();
+            console.log(`Page loaded in ${Math.round(loadTime)}ms`);
+        });
+    </script>
+</body>
+</html>
